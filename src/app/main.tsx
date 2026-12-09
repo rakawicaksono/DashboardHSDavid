@@ -8,6 +8,7 @@ import {Layout,useTheme} from '../components/layout'
 import {Page} from '../components/ui'
 import {BrandLoading} from '../components/brand'
 import {Auth} from '../features/auth/auth'
+import {PublicHome} from '../features/dashboard/public-home'
 import {Products} from '../features/products/products'
 import {Detail} from '../features/products/detail'
 import {Archives} from '../features/archives/archives'
@@ -37,7 +38,10 @@ function App(){
  if(location.pathname==='/reset-password')return <Auth key="reset" mode="reset" recovery={recovery} complete={finishRecovery}/>
  if(recovery)return <Navigate to="/reset-password" replace/>
  if(location.pathname==='/forgot-password')return <Auth key="forgot" mode="forgot"/>
- if(!session)return location.pathname==='/login'?<Auth key="login"/>:<Navigate to="/login" state={{from:location.pathname+location.search}} replace/>
+ if(!session){
+  if(location.pathname==='/')return <PublicHome/>
+  return location.pathname==='/login'?<Auth key="login"/>:<Navigate to="/login" state={{from:location.pathname+location.search}} replace/>
+ }
  if(location.pathname==='/login'){const target=location.state?.from;return <Navigate to={typeof target==='string'&&target.startsWith('/')&&!target.startsWith('//')&&!target.includes('\\')?target:'/'} replace/>}
  return <WorkspaceProvider key={session.user.id} session={session}><WorkspaceRoutes theme={theme}/></WorkspaceProvider>
 }

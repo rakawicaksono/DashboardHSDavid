@@ -1,6 +1,6 @@
 ﻿# QC Central
 
-Workspace internal untuk katalog produk, arsip gambar, batch INAPROC, dan quality control. React, TypeScript, Vite, Tailwind CSS, dan Supabase.
+QC Central menyediakan dashboard publik berisi data ilustrasi. Workspace operasional untuk katalog produk, arsip gambar, batch INAPROC, dan quality control tetap memerlukan login. React, TypeScript, Vite, Tailwind CSS, dan Supabase.
 
 ## Menjalankan di Windows
 
