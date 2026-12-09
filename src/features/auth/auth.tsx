@@ -9,7 +9,7 @@ import {Busy,Field} from '../../components/ui'
 export function Auth({mode='login',recovery=false,complete}:{mode?:'login'|'forgot'|'reset';recovery?:boolean;complete?:()=>void}){
  const [busy,setBusy]=useState(false),[visible,show]=useState(false),[failure,fail]=useState('')
  const navigate=useNavigate()
- const title={login:'Masuk ke workspace',forgot:'Reset kata sandi',reset:'Buat kata sandi baru'}[mode]
+ const title={login:'Login Admin',forgot:'Reset kata sandi',reset:'Buat kata sandi baru'}[mode]
  async function submit(event:FormEvent<HTMLFormElement>){
   event.preventDefault();fail('');setBusy(true)
   const form=new FormData(event.currentTarget)
@@ -33,7 +33,7 @@ export function Auth({mode='login',recovery=false,complete}:{mode?:'login'|'forg
    }
   }catch(error){fail(errorText(error))}finally{setBusy(false)}
  }
- return <main className="auth"><aside className="auth-brand"><div className="brand"><BrandMark/><span>QC Central</span></div><div><span className="eyebrow">WORKSPACE INTERNAL</span><h1>Pusat kendali<br/>kualitas produk.</h1><p>Kelola katalog, arsip gambar, dan progres unggah dalam satu workspace perusahaan.</p></div><small>QC Central · Enterprise Quality Control</small></aside><div className="auth-main"><form onSubmit={submit} className="auth-form"><h1>{title}</h1><p>{mode==='login'?'Gunakan akun perusahaan Anda.':mode==='forgot'?'Masukkan email akun perusahaan Anda.':'Gunakan minimal 8 karakter.'}</p>
+ return <main className="auth"><aside className="auth-brand"><div className="brand"><BrandMark/><span>QC Central</span></div><div><span className="eyebrow">WORKSPACE INTERNAL</span><h1>Pusat kendali<br/>kualitas produk.</h1><p>Kelola katalog, arsip gambar, dan progres unggah dalam satu workspace perusahaan.</p></div><small>QC Central · Enterprise Quality Control</small></aside><div className="auth-main"><form onSubmit={submit} className="auth-form"><h1>{title}</h1><p>{mode==='login'?'Gunakan akun admin perusahaan.':mode==='forgot'?'Masukkan email akun perusahaan Anda.':'Gunakan minimal 8 karakter.'}</p>
  {!db&&<div className="notice" role="status">Tambahkan publishable key Supabase di .env.local untuk mengaktifkan login.</div>}
  {mode!=='reset'&&<Field label="Email"><input type="email" name="email" autoComplete="email" required placeholder="nama@perusahaan.com"/></Field>}
  {mode!=='forgot'&&<Field label="Kata sandi"><span className="password"><input type={visible?'text':'password'} name="password" autoComplete={mode==='reset'?'new-password':'current-password'} required/><button type="button" onClick={()=>show(!visible)} aria-label={visible?'Sembunyikan kata sandi':'Tampilkan kata sandi'}>{visible?<EyeOff size={17}/>:<Eye size={17}/>}</button></span></Field>}

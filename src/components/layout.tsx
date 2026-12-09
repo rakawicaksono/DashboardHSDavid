@@ -1,6 +1,6 @@
 import {useEffect,useState,type ReactNode} from 'react'
 import {Link,NavLink,useLocation} from 'react-router-dom'
-import {Activity,BarChart3,Building2,ChevronDown,Grid2X2,Images,KeyRound,LayoutDashboard,LogOut,Menu,Moon,Search,Settings,ShieldCheck,Sun,UploadCloud,UserRound} from 'lucide-react'
+import {Activity,BarChart3,Building2,ChevronDown,ClipboardList,Grid2X2,Images,KeyRound,LayoutDashboard,LogOut,Menu,Moon,Search,Settings,ShieldCheck,Sun,UploadCloud,UserRound} from 'lucide-react'
 import {toast} from 'sonner'
 import {BrandMark} from './brand'
 import {useCatalog,useRows,useWorkspace} from '../app/workspace'
@@ -11,7 +11,7 @@ import {dateText} from '../lib/domain'
 const groups=[
  {name:'WORKSPACE',links:[['/','Overview',LayoutDashboard],['/products','Master Produk',Grid2X2]]},
  {name:'OPERATIONS',links:[['/images','Arsip Gambar',Images],['/uploads','Arsip Upload',UploadCloud],['/qc','Quality Control',ShieldCheck]]},
- {name:'MANAGEMENT',links:[['/accounts','Akun Perusahaan',KeyRound],['/company','Informasi Perusahaan',Building2],['/reports','Laporan',BarChart3],['/activity','Activity Log',Activity]]},
+ {name:'MANAGEMENT',links:[['/intern-tasks','Tugas PKL',ClipboardList],['/accounts','Akun Perusahaan',KeyRound],['/company','Informasi Perusahaan',Building2],['/reports','Laporan',BarChart3],['/activity','Activity Log',Activity]]},
  {name:'SYSTEM',links:[['/settings','Settings',Settings],['/profile','Profile',UserRound]]},
 ] as const
 export function useTheme(){

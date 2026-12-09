@@ -9,6 +9,7 @@ import {Page} from '../components/ui'
 import {BrandLoading} from '../components/brand'
 import {Auth} from '../features/auth/auth'
 import {PublicHome} from '../features/dashboard/public-home'
+import {InternTaskManager} from '../features/management/intern-tasks'
 import {Products} from '../features/products/products'
 import {Detail} from '../features/products/detail'
 import {Archives} from '../features/archives/archives'
@@ -24,7 +25,7 @@ function WorkspaceRoutes({theme}:{theme:ReturnType<typeof useTheme>}){
  return <Layout key={company.id} {...theme}><Suspense fallback={<div className="page"><BrandLoading label="Memuat halaman"/></div>}><Routes>
  <Route index element={<Dashboard/>}/><Route path="products" element={<Products/>}/><Route path="products/:id" element={<Detail/>}/><Route path="categories" element={<Navigate to="/products" replace/>}/>
  <Route path="images" element={<Archives key="images" kind="images"/>}/><Route path="uploads" element={<Archives key="uploads" kind="uploads"/>}/><Route path="qc" element={<QualityControl/>}/>
- <Route path="accounts" element={<Guard admin><Accounts/></Guard>}/><Route path="company" element={<CompanyInfo/>}/><Route path="reports" element={<Guard><Reports/></Guard>}/><Route path="activity" element={<Guard><ActivityLog/></Guard>}/>
+ <Route path="accounts" element={<Guard admin><Accounts/></Guard>}/><Route path="intern-tasks" element={<Guard admin><InternTaskManager/></Guard>}/><Route path="company" element={<CompanyInfo/>}/><Route path="reports" element={<Guard><Reports/></Guard>}/><Route path="activity" element={<Guard><ActivityLog/></Guard>}/>
  <Route path="profile" element={<Profile/>}/><Route path="settings" element={<Page title="Settings" description="Preferensi tampilan untuk perangkat ini."><article className="panel split"><strong>Tema tampilan</strong><button onClick={theme.toggle}>{theme.dark?'Gunakan tema terang':'Gunakan tema gelap'}</button></article></Page>}/><Route path="unauthorized" element={<Missing denied/>}/><Route path="*" element={<Missing/>}/>
  </Routes></Suspense></Layout>
 }

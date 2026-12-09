@@ -9,7 +9,7 @@ export const productInput = z.object({
  subcategory_id:z.string().transform(v=>v||null).pipe(z.uuid().nullable()),
  source_url:optionalUrl, notes:z.string(), design_status:z.enum(design), title_status:z.enum(design), upload_status:z.enum(upload)
 })
-export type Product = z.output<typeof productInput> & {id:string;company_id:string;created_at:string;sort_order?:number|null;archived_at?:string|null;assigned_to:string|null;design_notes?:string|null;design_completed_at?:string|null}
+export type Product = z.output<typeof productInput> & {id:string;company_id:string;created_at:string;sort_order?:number|null;archived_at?:string|null;assigned_to:string|null;design_notes?:string|null;design_completed_at?:string|null;design_pic_name?:string|null;title_pic_name?:string|null;upload_pic_name?:string|null;design_deadline?:string|null;title_deadline?:string|null;upload_deadline?:string|null}
 export type Company = {
  id:string;code:string;name:string;description:string|null;created_at:string
  logo_url?:string|null;contact_info?:string|null;address?:string|null;website_url?:string|null

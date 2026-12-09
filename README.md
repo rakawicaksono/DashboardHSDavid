@@ -1,6 +1,6 @@
 ﻿# QC Central
 
-QC Central menyediakan dashboard publik berisi data ilustrasi. Workspace operasional untuk katalog produk, arsip gambar, batch INAPROC, dan quality control tetap memerlukan login. React, TypeScript, Vite, Tailwind CSS, dan Supabase.
+QC Central menyediakan dashboard tugas PKL publik baca-saja khusus workspace PMP. Login admin di kanan atas membuka workspace operasional; akun non-admin tidak dapat masuk ke aplikasi. React, TypeScript, Vite, Tailwind CSS, dan Supabase.
 
 ## Menjalankan di Windows
 
@@ -14,7 +14,7 @@ npm.cmd run dev
 
 Isi `VITE_SUPABASE_PUBLISHABLE_KEY` dengan key `sb_publishable_...` dari proyek QC Central sebelum menjalankan Vite. Buka alamat yang ditampilkan Vite. Gunakan akun administrator yang sudah dibuat. Pengguna baru dikelola oleh pihak berwenang melalui Supabase Auth.
 
-Di Supabase Auth, nonaktifkan registrasi publik, tetapkan Site URL ke domain aplikasi, dan tambahkan `http://localhost:5173/reset-password` dan `https://DOMAIN-APLIKASI/reset-password` ke Redirect URLs. Gunakan URL origin yang sama saat membuka website. Opsi Ingat sesi menyimpan sesi Supabase untuk penggunaan berikutnya. Sesi tanpa opsi itu disimpan untuk tab yang sama.
+Di Supabase Auth, nonaktifkan registrasi publik, tetapkan Site URL ke domain aplikasi, dan tambahkan `http://localhost:5173/reset-password` dan `https://DOMAIN-APLIKASI/reset-password` ke Redirect URLs. Gunakan URL origin yang sama saat membuka website. Opsi Ingat sesi menyimpan sesi Supabase untuk penggunaan berikutnya. Sesi tanpa opsi itu disimpan untuk tab yang sama. Dashboard tugas PKL di beranda bersifat publik; hanya akun admin yang dapat membuka workspace operasional.
 
 ## Pemeriksaan lokal
 
@@ -39,8 +39,18 @@ Supabase menolak akses inspeksi proyek di sesi pengerjaan. Skema kode mengikuti 
 | `202612080003_batch_sync.sql` | Menyelaraskan status produk saat batch INAPROC ditambahkan atau diubah. Perlu file 001 dan review trigger yang aktif. Prioritas done, revision, review, ready, in_progress, lalu not_started. |
 | `202612080004_workflow_history.sql` | Menyiapkan histori tahap, timestamp, dan assignment tanpa membuat progres historis. Periksa unique constraint keanggotaan dan kebijakan SELECT anggota sebelum penerapan. UI MVP masih menggunakan status produk. |
 | `202612080005_image_revision_history.sql` | Menyimpan versi link terdahulu saat aset diubah, dengan akses baca mengikuti RLS aset induk. Dialog Revisi menampilkan histori baru setelah migration 001 dan 005 diterapkan. |
+| `202612080011_public_intern_dashboard.sql` | Menyimpan PIC dan tenggat per tahap serta menyediakan RPC publik baca-saja khusus nama produk, nama panggilan PKL, tahap, status, dan tenggat dari workspace PMP. Perlu migration 007 dan 010. |
 
 Pastikan RLS menegakkan akses per perusahaan di seluruh tabel. Staff hanya boleh menulis arsip dengan `created_by = auth.uid()` untuk produk yang masih ditugaskan kepadanya, pada baris lama dan baru. Pastikan relasi produk, kategori, subkategori dan assignment tidak dapat menunjuk workspace lain. Verifikasi kode produk unik per perusahaan untuk mencegah duplikasi antar impor paralel. Aplikasi memakai audit database yang sudah ada dan jumlah item dari kuantitas batch berstatus done. Periode memakai WIB untuk tanggal batch dan log. Status produk merupakan snapshot saat laporan dibuat. PDF tersedia melalui dialog Cetak / Simpan PDF browser.
+
+Dashboard PKL publik menampilkan nama produk, nama panggilan PKL, tahap, status, dan tenggat untuk tugas aktif di workspace PMP. Ia menggunakan RPC baca-saja yang tidak membuka tabel produk, catatan internal, arsip, maupun informasi akun perusahaan.
+
+## Dashboard tugas PKL
+
+1. Jalankan `database/checks/intern_dashboard_preflight.sql` di Supabase SQL Editor staging. Pastikan ada tepat satu workspace PMP, RLS aktif pada `products` dan `companies`, serta migrasi 007 dan 010 tersedia.
+2. Tinjau lalu jalankan `database/migrations/202612080011_public_intern_dashboard.sql` setelah 007 dan 010. RPC publik hanya mengembalikan tugas yang memiliki nama panggilan PIC dan tidak mengubah akses tabel langsung.
+3. Deploy aplikasi setelah migrasi. Admin memilih workspace PMP lalu mengatur PIC dan tenggat melalui **Tugas PKL**. Status mengikuti status tahap produk yang sudah ada.
+4. Uji dashboard tanpa login, penolakan login manager/staff, login admin, serta pastikan hanya kolom yang disepakati tampil. Jalankan pemeriksaan ini di staging sebelum produksi.
 
 Workflow independen untuk scraping, download gambar, edit CSV, serta histori perubahan tahap memerlukan penggunaan tabel tahap dan implementasi editor lanjutan. MVP menampilkan status desain, judul, dan upload, nomor revisi aset terbaru, dan audit entitas. Versi lama sebelum trigger pencatatan aktif tidak dapat dibangun dari nomor revisi yang ada. Penyimpanan menggunakan tautan yang divalidasi dan sistem mencatat unggahan INAPROC yang dilakukan tim.
 

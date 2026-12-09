@@ -33,9 +33,10 @@ export function WorkspaceProvider({session,children}:{session:Session;children:R
  if(query.isPending)return <div className="standalone"><BrandLoading label="Memuat workspace"/></div>
  if(query.isError)return <div className="standalone">Workspace gagal dimuat. <button onClick={()=>query.refetch()}>Coba lagi</button> <button onClick={()=>client().auth.signOut()}>Keluar</button></div>
  const memberships=query.data
- const active=memberships.find(m=>m.company.id===selected)??memberships.find(m=>m.company.code==='PMP')??memberships[0]
- if(!active)return <div className="standalone"><h1>Akses belum diberikan</h1><p>Hubungi administrator untuk mendapatkan akses workspace.</p><button onClick={()=>client().auth.signOut()}>Keluar</button></div>
- return <Workspace.Provider value={{...active,userId:session.user.id,email:session.user.email??'',memberships,choose:id=>{localStorage.setItem(storageKey,id);select(id)}}}>{children}</Workspace.Provider>
+ const admins=memberships.filter(m=>m.role==='admin')
+ const active=admins.find(m=>m.company.id===selected)??admins.find(m=>m.company.code==='PMP')??admins[0]
+ if(!active)return <div className="standalone"><h1>{memberships.length?'Login admin saja':'Akses belum diberikan'}</h1><p>{memberships.length?'Akun ini bukan admin. Gunakan akun admin untuk masuk ke workspace operasional.':'Hubungi administrator untuk mendapatkan akses workspace.'}</p><button onClick={()=>client().auth.signOut()}>Keluar</button></div>
+ return <Workspace.Provider value={{...active,userId:session.user.id,email:session.user.email??'',memberships:admins,choose:id=>{localStorage.setItem(storageKey,id);select(id)}}}>{children}</Workspace.Provider>
 }
 export function useWorkspace(){const value=useContext(Workspace);if(!value)throw new Error('Workspace tidak tersedia');return value}
 export function useRows<T>(table:string,enabled=true){
