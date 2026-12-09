@@ -1,0 +1,42 @@
+{
+    "name": "qc-central",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc --noEmit && vite build",
+        "preview": "vite preview",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src tests",
+        "test": "tsx --test tests/*.test.ts"
+    },
+    "dependencies": {
+        "@supabase/supabase-js": "2.89.0",
+        "@tanstack/react-query": "5.90.16",
+        "@tanstack/react-table": "8.21.3",
+        "lucide-react": "0.562.0",
+        "papaparse": "5.5.3",
+        "react": "19.2.3",
+        "react-dom": "19.2.3",
+        "react-router-dom": "7.18.7",
+        "read-excel-file": "9.3.25",
+        "recharts": "3.6.0",
+        "sonner": "2.0.7",
+        "write-excel-file": "4.1.1",
+        "zod": "4.6.7"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "4.1.18",
+        "@types/node": "22.19.3",
+        "@types/papaparse": "5.5.2",
+        "@types/react": "19.2.7",
+        "@types/react-dom": "19.2.3",
+        "@vitejs/plugin-react": "5.1.2",
+        "eslint": "9.39.2",
+        "tailwindcss": "4.1.18",
+        "tsx": "4.21.0",
+        "typescript": "5.9.3",
+        "typescript-eslint": "8.51.0",
+        "vite": "7.3.0"
+    }
+}

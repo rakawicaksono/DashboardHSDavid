@@ -1,0 +1,15 @@
+import {useEffect,useState} from 'react'
+import {flexRender,getCoreRowModel,getPaginationRowModel,getSortedRowModel,useReactTable,type ColumnDef,type SortingState} from '@tanstack/react-table'
+import {ArrowDownUp,ChevronLeft,ChevronRight} from 'lucide-react'
+import {Empty} from './ui'
+export function Table<T>({data,columns,caption,visibility=false,preservePage=false,rowId}:{data:T[];columns:ColumnDef<T>[];caption:string;visibility?:boolean;preservePage?:boolean;rowId?:(row:T)=>string}){
+ const [sorting,setSorting]=useState<SortingState>([])
+ const table=useReactTable({data,columns,getRowId:rowId,autoResetPageIndex:!preservePage,state:{sorting},onSortingChange:setSorting,getCoreRowModel:getCoreRowModel(),getPaginationRowModel:getPaginationRowModel(),getSortedRowModel:getSortedRowModel(),initialState:{pagination:{pageSize:25,pageIndex:0}}})
+ const lastPage=Math.max(0,table.getPageCount()-1)
+ const pageIndex=table.getState().pagination.pageIndex
+ useEffect(()=>{if(preservePage&&pageIndex>lastPage)table.setPageIndex(lastPage)},[table,preservePage,pageIndex,lastPage])
+ return <div className="table-card">{(visibility||sorting.length>0)&&<div className="table-tools">{sorting.length>0&&<button onClick={()=>{table.resetSorting();table.setPageIndex(0)}}>Reset urutan</button>}{visibility&&<details><summary>Kolom</summary><div className="column-menu">{table.getAllLeafColumns().filter(column=>column.getCanHide()).map(column=><label key={column.id}><input type="checkbox" checked={column.getIsVisible()} onChange={column.getToggleVisibilityHandler()}/> {typeof column.columnDef.header==='string'?column.columnDef.header:column.id}</label>)}</div></details>}</div>}
+ <div className="table-scroll"><table aria-label={caption}><thead>{table.getHeaderGroups().map(group=><tr key={group.id}>{group.headers.map(header=><th key={header.id} scope="col" aria-sort={header.column.getIsSorted()==='asc'?'ascending':header.column.getIsSorted()==='desc'?'descending':undefined}>{header.column.getCanSort()?<button className="sort" onClick={header.column.getToggleSortingHandler()}>{flexRender(header.column.columnDef.header,header.getContext())}<ArrowDownUp size={12}/></button>:flexRender(header.column.columnDef.header,header.getContext())}</th>)}</tr>)}</thead><tbody>{table.getRowModel().rows.map(row=><tr key={row.id}>{row.getVisibleCells().map(cell=><td key={cell.id}>{flexRender(cell.column.columnDef.cell,cell.getContext())}</td>)}</tr>)}</tbody></table></div>
+ {!data.length&&<Empty/>}<footer className="pagination"><span>{data.length.toLocaleString('id-ID')} hasil</span><label>Baris <select value={table.getState().pagination.pageSize} onChange={e=>table.setPageSize(Number(e.target.value))}>{[10,25,50,100].map(n=><option key={n}>{n}</option>)}</select></label><button disabled={!table.getCanPreviousPage()} onClick={()=>table.previousPage()} aria-label="Halaman sebelumnya"><ChevronLeft size={16}/></button><span>{table.getState().pagination.pageIndex+1} / {Math.max(1,table.getPageCount())}</span><button disabled={!table.getCanNextPage()} onClick={()=>table.nextPage()} aria-label="Halaman berikutnya"><ChevronRight size={16}/></button></footer></div>
+}
+
